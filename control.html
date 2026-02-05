@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Control</title>
+</head>
+
+<body style="font-family:sans-serif">
+<h2>🎮 Prank Control</h2>
+
+<button onclick="send('start')">▶️ START</button><br><br>
+<button onclick="send('files')">📂 DATEIEN</button><br><br>
+<button onclick="send('upload')">☁️ UPLOAD</button><br><br>
+<button onclick="send('error')">❌ FEHLER</button><br><br>
+<button onclick="send('black')">⚫ BLACK SCREEN</button><br><br>
+<button onclick="send('end')">🛑 END</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBd4Iq3UWxTR2irNHq42tP-7_gm4sKopzo",
+  authDomain: "fake-prank-hack.firebaseapp.com",
+  databaseURL: "https://fake-prank-hack-default-rtdb.firebaseio.com",
+  projectId: "fake-prank-hack",
+  storageBucket: "fake-prank-hack.firebasestorage.app",
+  messagingSenderId: "1053023494979",
+  appId: "1:1053023494979:web:2d030f398c35df3bef85f6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.send = value => {
+  set(ref(db, "state"), value);
+};
+</script>
+</body>
+</html>
