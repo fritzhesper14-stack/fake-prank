@@ -2,22 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Control</title>
+<title>System</title>
 </head>
 
-<body style="font-family:sans-serif">
-<h2>🎮 Prank Control</h2>
-
-<button onclick="send('start')">▶️ START</button><br><br>
-<button onclick="send('files')">📂 DATEIEN</button><br><br>
-<button onclick="send('upload')">☁️ UPLOAD</button><br><br>
-<button onclick="send('error')">❌ FEHLER</button><br><br>
-<button onclick="send('black')">⚫ BLACK SCREEN</button><br><br>
-<button onclick="send('end')">🛑 END</button>
+<body style="margin:0;background:black;color:lime;font-family:monospace;cursor:none">
+<pre id="text">Verbinde mit System…</pre>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBd4Iq3UWxTR2irNHq42tP-7_gm4sKopzo",
@@ -31,10 +24,46 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const text = document.getElementById("text");
 
-window.send = value => {
-  set(ref(db, "state"), value);
-};
+onValue(ref(db, "state"), snap => {
+  const v = snap.val();
+
+  if (v === "start") {
+    document.documentElement.requestFullscreen();
+    text.textContent = "SYSTEM KOMPROMITTIERT...\nRemote Zugriff aktiv";
+  }
+
+  if (v === "files") {
+    text.textContent += "\nScanne Dateien...";
+  }
+
+  if (v === "upload") {
+    text.textContent += "\nSende Daten an Public Cloud...";
+  }
+
+  if (v === "error") {
+    text.textContent = "SCHWERER SYSTEMFEHLER!\nCode: 0x000000EF";
+  }
+
+  if (v === "black") {
+    document.body.style.background = "black";
+    text.textContent = "";
+  }
+
+  if (v === "end") {
+    document.exitFullscreen();
+    document.body.style.background = "black";
+    text.textContent = "😄 Prank vorbei";
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey && e.shiftKey && e.key === "Q") {
+    document.exitFullscreen();
+    text.textContent = "Beendet";
+  }
+});
 </script>
 </body>
 </html>
