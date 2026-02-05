@@ -1,40 +1,38 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Control</title>
+  <title>Prank Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background:#111;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+    }
+    button {
+      width:90%;
+      padding:15px;
+      margin:10px;
+      font-size:18px;
+    }
+  </style>
 </head>
+<body>
 
-<body style="font-family:sans-serif">
-<h2>🎮 Prank Control</h2>
+<h2>📱 PRANK CONTROL</h2>
 
-<button onclick="send('start')">▶️ START</button><br><br>
-<button onclick="send('files')">📂 DATEIEN</button><br><br>
-<button onclick="send('upload')">☁️ UPLOAD</button><br><br>
-<button onclick="send('error')">❌ FEHLER</button><br><br>
-<button onclick="send('black')">⚫ BLACK SCREEN</button><br><br>
-<button onclick="send('end')">🛑 END</button>
+<button onclick="send('scan')">🧪 Fake Scan</button>
+<button onclick="send('error')">❌ Fehlermeldung</button>
+<button onclick="send('black')">⬛ Schwarzer Bildschirm</button>
+<button onclick="send('end')">🛑 Stop</button>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBd4Iq3UWxTR2irNHq42tP-7_gm4sKopzo",
-  authDomain: "fake-prank-hack.firebaseapp.com",
-  databaseURL: "https://fake-prank-hack-default-rtdb.firebaseio.com",
-  projectId: "fake-prank-hack",
-  storageBucket: "fake-prank-hack.firebasestorage.app",
-  messagingSenderId: "1053023494979",
-  appId: "1:1053023494979:web:2d030f398c35df3bef85f6"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-
-window.send = value => {
-  set(ref(db, "state"), value);
-};
+<script>
+function send(cmd) {
+  localStorage.setItem("prank", cmd);
+  alert("Gesendet: " + cmd);
+}
 </script>
+
 </body>
 </html>
