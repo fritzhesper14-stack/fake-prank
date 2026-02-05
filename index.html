@@ -1,69 +1,41 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>System</title>
+  <title>System</title>
+  <style>
+    body {
+      background:black;
+      color:lime;
+      font-family:monospace;
+      text-align:center;
+      font-size:24px;
+    }
+  </style>
 </head>
+<body>
 
-<body style="margin:0;background:black;color:lime;font-family:monospace;cursor:none">
-<pre id="text">Verbinde mit System…</pre>
+<h1 id="text">System bereit</h1>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+<script>
+setInterval(() => {
+  const cmd = localStorage.getItem("prank");
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBd4Iq3UWxTR2irNHq42tP-7_gm4sKopzo",
-  authDomain: "fake-prank-hack.firebaseapp.com",
-  databaseURL: "https://fake-prank-hack-default-rtdb.firebaseio.com",
-  projectId: "fake-prank-hack",
-  storageBucket: "fake-prank-hack.firebasestorage.app",
-  messagingSenderId: "1053023494979",
-  appId: "1:1053023494979:web:2d030f398c35df3bef85f6"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const text = document.getElementById("text");
-
-onValue(ref(db, "state"), snap => {
-  const v = snap.val();
-
-  if (v === "start") {
-    document.documentElement.requestFullscreen();
-    text.textContent = "SYSTEM KOMPROMITTIERT...\nRemote Zugriff aktiv";
+  if (cmd === "scan") {
+    document.getElementById("text").innerText = "Scanne Dateien...";
   }
-
-  if (v === "files") {
-    text.textContent += "\nScanne Dateien...";
+  if (cmd === "error") {
+    document.getElementById("text").innerText = "KRITISCHER FEHLER!";
   }
-
-  if (v === "upload") {
-    text.textContent += "\nSende Daten an Public Cloud...";
-  }
-
-  if (v === "error") {
-    text.textContent = "SCHWERER SYSTEMFEHLER!\nCode: 0x000000EF";
-  }
-
-  if (v === "black") {
+  if (cmd === "black") {
+    document.body.innerHTML = "";
     document.body.style.background = "black";
-    text.textContent = "";
   }
-
-  if (v === "end") {
-    document.exitFullscreen();
-    document.body.style.background = "black";
-    text.textContent = "😄 Prank vorbei";
+  if (cmd === "end") {
+    document.getElementById("text").innerText = "System bereit";
+    localStorage.removeItem("prank");
   }
-});
-
-document.addEventListener("keydown", e => {
-  if (e.ctrlKey && e.shiftKey && e.key === "Q") {
-    document.exitFullscreen();
-    text.textContent = "Beendet";
-  }
-});
+}, 500);
 </script>
+
 </body>
 </html>
